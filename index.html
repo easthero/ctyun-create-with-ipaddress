@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天翼云资源池订购指定IP地址/</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-cloud"></i>
+                <span>天翼云资源池订购指定IP地址</span>
+            </div>
+        </div>
+        
+        <div class="container">          
+            <div class="form-container">
+                <div class="form-section">
+                    <h2><i class="fas fa-key"></i> 认证信息：请从天翼云官网创建获取</h2>
+                    <div class="form-group">
+                        <label for="accessKey">AccessKey:
+                        <div class="input-with-icon">
+                            <i class="fas fa-user-shield"></i>
+                            <input type="text" id="accessKey" placeholder="请输入AccessKey" required>
+                        </div>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="secretKey">AccessSecretKey:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="secretKey" placeholder="请输入AccessSecretKey" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="fas fa-server"></i> 资源配置</h2>
+                    <div class="form-group">
+                        <label for="region">资源池选择:</label>
+                        <div class="select-wrapper">
+                            <select id="region" required>
+                                <option value="">请选择资源池</option>
+                                <option value="200000002401">长沙42</option>
+                                <option value="9833d24065a211eaa6070242ac110002">郴州2</option>
+                                <option value="bb9fdb42056f11eda1610242ac110002">华东1</option>
+                                <option value="200000002530">华南2</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>付费方式:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="paymentType_on_demand" name="paymentType" value="on_demand">
+                                <label for="paymentType_on_demand">按量付费</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paymentType_month" name="paymentType" value="month">
+                                <label for="paymentType_month">包月</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="paymentType_year" name="paymentType" value="year">
+                                <label for="paymentType_year">包年</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="cycleCountGroup" style="display: none;">
+                        <label for="cycleCount">订购时长:</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="cycleCount" min="1" max="11" value="1">
+                            <span id="cycleUnit">个月</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="billingTypeGroup" style="display: none;">
+                        <label>计费类型:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="billingType_bandwidth" name="billingType" value="bandwidth">
+                                <label for="billingType_bandwidth">按带宽计费</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="billingType_upflowc" name="billingType" value="upflowc" checked>
+                                <label for="billingType_upflowc">按流量计费</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bandwidth">带宽 (Mbps):</label>
+                        <div class="slider-container">
+                            <input type="range" id="bandwidthSlider" min="1" max="300" value="1" step="1" class="slider">
+                            <div class="slider-marks">
+                                <span>1</span>
+                                <span>50</span>
+                                <span>100</span>
+                                <span>150</span>
+                                <span>200</span>
+                                <span>250</span>
+                                <span>300</span>
+                            </div>
+                        </div>
+                        <div class="bandwidth-input">
+                            <button id="decreaseBandwidth" class="btn-circle"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="bandwidthValue" min="1" max="300" value="1">
+                            <button id="increaseBandwidth" class="btn-circle"><i class="fas fa-plus"></i></button>
+                            <span>Mbps</span>
+                        </div>
+                    </div>
+                </div>
+                
+                </div>
+                
+                <div class="form-section">
+                    <h2><i class="fas fa-network-wired"></i> IP配置</h2>
+                    <div class="form-group">
+                        <label for="ipAddress">IP地址:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-globe"></i>
+                            <input type="text" id="ipAddress" placeholder="请输入指定的IP地址" required>
+                        </div>
+                    </div>
+                    
+                    <!-- 名称字段已移除，将在JS中自动生成 -->
+                    <input type="hidden" id="name">
+                </div>
+                
+                <div class="form-actions">
+                    <button id="submitBtn" class="submit-btn"><i class="fas fa-paper-plane"></i> 提交订单</button>
+                </div>
+            </div>
+            
+            <div id="resultContainer" class="result-container" style="display: none;">
+                <div class="result-header">
+                    <h2><i class="fas fa-clipboard-check"></i> 订单结果</h2>
+                </div>
+                <pre id="resultContent"></pre>
+            </div>
+        </div>
+        
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>处理中，请稍候...</p>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2025 天翼云资源池订购指定IP地址</p>
+        </footer>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
